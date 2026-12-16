@@ -1,11 +1,17 @@
 #app-root-2026-edar_report .app {
   .loans_focus_story {
     .loans_plot {
-      .loans_fade {
+      /* Content leaves quickly (250 ms) and enters after --enter-delay (400 ms), as in the other report minisites. */
+      .loans_fade,
+      .loans_row,
+      .loans_fee_case,
+      .loans_inner,
+      .loans_value {
         opacity: 0;
-        transition: opacity 400ms;
+        transition: opacity 250ms;
         &.visible {
           opacity: 1;
+          transition: opacity 400ms var(--enter-delay, 0ms);
         }
       }
       .loans_grid {
@@ -21,33 +27,22 @@
         }
       }
       .loans_row {
-        opacity: 0;
-        transition: opacity 400ms;
-        &.visible {
+        .loans_dim {
           opacity: 1;
-        }
-        &.visible.dim {
-          opacity: 0.25;
-        }
-        .loans_fee_case,
-        .loans_inner {
-          opacity: 0;
           transition: opacity 400ms;
-          &.visible {
-            opacity: 1;
+          &.dimmed {
+            opacity: 0.25;
           }
-        }
-        .loans_inner.visible {
-          transition-delay: 1300ms;
         }
         .loans_interest,
         .loans_fees {
           transform: scaleX(0);
           transform-box: fill-box;
           transform-origin: left;
-          transition: transform 650ms;
+          transition: transform 250ms;
           &.visible {
             transform: scaleX(1);
+            transition: transform 600ms var(--enter-delay, 0ms);
           }
         }
         .loans_interest {
@@ -55,26 +50,34 @@
         }
         .loans_fees {
           fill: var(--un-color-yellow);
-          &.visible {
-            transition-delay: 650ms;
-          }
         }
         .loans_value {
-          transition: transform 650ms;
+          font-size: var(--un-font-size-xxs);
         }
+      }
+      &.wide .loans_row .loans_value {
+        font-size: var(--un-font-size-xs);
       }
     }
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), print {
   #app-root-2026-edar_report .app .loans_focus_story .loans_plot {
     .loans_fade,
     .loans_row,
-    .loans_row .loans_fee_case,
-    .loans_row .loans_inner,
+    .loans_fee_case,
+    .loans_inner,
+    .loans_value,
+    .loans_fade.visible,
+    .loans_row.visible,
+    .loans_fee_case.visible,
+    .loans_inner.visible,
+    .loans_value.visible,
+    .loans_row .loans_dim,
     .loans_row .loans_interest,
     .loans_row .loans_fees,
-    .loans_row .loans_value {
+    .loans_row .loans_interest.visible,
+    .loans_row .loans_fees.visible {
       transition: none;
     }
   }

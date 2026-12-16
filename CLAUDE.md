@@ -1,13 +1,13 @@
 # CLAUDE.md – Economic Development in Africa Report 2026 minisite
 
-Handover notes and working rules for developers (and AI coding assistants) working on this project. Read `README.md` for the public-facing overview; this file covers how the project is built, how to change it safely and how to ship it.
+Handover notes and working rules for developers (and AI coding assistants) working on this project. **What is still missing and has to be done to finish the project is listed in [`HANDOVER.md`](HANDOVER.md) – read it first when picking this project up.** Read `README.md` for the public-facing overview; this file covers how the project is built, how to change it safely and how to ship it.
 
 ## What this is
 
 The interactive web publication for UNCTAD's **Economic Development in Africa Report 2026**. It is a Vite + React + MDX single-page app that is embedded into UNCTAD's Drupal site.
 
 - Production page: https://unctad.org/publication/economic-development-africa-report-2026 (URL to be confirmed; Drupal embeds the JS/CSS from `https://storage.unctad.org/2026-edar_report/`)
-- Demo: https://unctad-infovis.github.io/2026-edar_report/
+- Demo: https://unctad-infovis.github.io/2026-edar_report/ (not live until `npm run sync-gh-pages` has created the `gh-pages` branch; see `HANDOVER.md`)
 - Scaffolded with the `un-init-project` tool. Main reference project: `../2026-rmt_report` (same skeleton and header; its code is the best example of a finished chapter, focus charts, footer and Drupal manifest; also `../2026-tdr_report`, `../2026-wir_report`). Design references: `../2026-cdde`, `../2026-global_trade_update`.
 
 ## Quick start
@@ -32,17 +32,18 @@ The dev server is usually already running on port 8080. Check with `curl -s loca
 | `src/jsx/App.css`               | Project-specific styles: body copy, takeaway / calls-to-action boxes, quotes, side-scrolling text overlay, progress bar, back-to-top, reduced-motion rules.                    |
 | `src/jsx/components/{loans,madini}/` | Focus charts (scrollytelling, plain SVG + CSS transitions, no d3): `ChartFocusLoans` (chapter 2, loan fees) and `ChartFocusMadini` (chapter 3, mineral batch tracking). Based on a colleague's mock-up, restyled. Stage copy, geometry and states live in each JSX file. |
 | `src/jsx/components/shared/` | `FocusChartStory` (sticky chart + scrolling blue panels; a stage with `closing: true` shows "In closing") and `FocusChartFrame` (arrow title, scope line, legend, source/notes, `Lines` text helper, `useFigureWidth`). |
+| Focus chart conventions | Timings: content that leaves fades in 250 ms, content that enters fades in 400 ms after an `--enter-delay` (set inline), bars grow in 600 ms, lines draw in 500–900 ms (`pathLength={1}` + dashoffset, as in tdr), the batch travels in 700 ms. Stagger 150 ms. Under 768px the title moves above the story and the source/notes after it (`FocusHeader`, `FocusMeta`), cards activate at 80% of the viewport height so the chart keeps the top of the screen, and the SVG must fit about 60% of the viewport height. Inactive cards are dimmed to 35%. Source/notes use the cdde `ChartMeta` style (xxs, grey-text). Text on the yellow fill is black, never white. Print: `beforeprint` switches the chart to one fixed state (last step, or `printStep` on `FocusChartStory`; loans uses step 5), transitions are off, and the step texts print as plain blocks below the chart. |
 | `src/jsx/components/minisite/`  | Local versions of the minisite layout: `Header` (hero), `HeaderChapter`, `Footer`, `InNumbers` (chapter data sheets), shared `minisite.css`.                                   |
 | `public/assets/img/`            | Images (none yet; set `image_url` in `meta.json` for the hero, `card_image_url`/`image_url` per chapter).                                                                      |
-| `scripts/postbuild.js`          | Rewrites absolute asset paths in built HTML/CSS to relative ones; bumps the `version` counter in `public/assets/drupal-app.json` (and its `dist/assets/` copy) on every build. |
+| `scripts/postbuild.js`          | Rewrites absolute asset paths in built HTML/CSS to relative ones; bumps the `version` counter in `public/assets/drupal-app.json` (and its `dist/assets/` copy) on every build; generates a placeholder `img/thumbnail.svg` while the declared thumbnail file is missing. |
 | `public/assets/drupal-app.json` | Manifest Drupal reads to embed the app (title, `index`/`js`/`css` paths, `container` markup, auto-incremented `version`). Committed so the version counter persists.           |
 | `dist/`                         | **Committed** build output. It is what gets deployed.                                                                                                                          |
-| `tmp/`                          | Local scratch files from the editors (source images, Word docs). Not ignored by git – never commit it.                                                                         |
+| `tmp/`                          | Local scratch files from the editors (source images, Word docs). Ignored by git (`.gitignore`) – never force-add it.                                                                         |
 
 ## Content conventions
 
 - Datawrapper charts are embedded with `<ChartDataWrapper chart_id="xxxxx" />` (from `@unctad-infovis/general-tools`).
-- Status: initial skeleton with **five placeholder chapters** (generic titles in `meta.json`, placeholder takeaway/copy in `Article.mdx`, placeholder `SideScrollingText` questions). Header, footer, Drupal manifest and styles are ported from `../2026-rmt_report`. The report title in `meta.json` is "Economic Development in Africa Report"; `url`, `full_report_url`, `overview_url`, chapter `pdf_url`s, images, subtitle and `footer` are still empty and must be filled in when published. Next steps: real chapter titles and copy, hero and chapter images (banner + square webp, see rmt), Datawrapper charts, optional `InNumbers` sheets, `drupal-app.json` thumbnail, creating the Azure DevOps repo. Chapter pattern: `SideScrollingText` (chapter intro with background image and blue veil) -> `HeaderChapter` -> takeaway box (`.highlight_container`) -> `InNumbers` data sheet -> body copy and charts -> calls to action (`.highlight_container.calls_to_action`).
+- Status (details and the full to-do list in `HANDOVER.md`): initial skeleton with **five placeholder chapters** (generic titles in `meta.json`, placeholder takeaway/copy in `Article.mdx`, placeholder `SideScrollingText` questions). Header, footer, Drupal manifest and styles are ported from `../2026-rmt_report`. The report title in `meta.json` is "Economic Development in Africa Report"; `url`, `full_report_url`, `overview_url`, chapter `pdf_url`s, images, subtitle and `footer` are still empty and must be filled in when published. Next steps: real chapter titles and copy, hero and chapter images (banner + square webp, see rmt), Datawrapper charts, optional `InNumbers` sheets, `drupal-app.json` thumbnail, creating the Azure DevOps repo. Chapter pattern: `SideScrollingText` (chapter intro with background image and blue veil) -> `HeaderChapter` -> takeaway box (`.highlight_container`) -> `InNumbers` data sheet -> body copy and charts -> calls to action (`.highlight_container.calls_to_action`).
 - `HeaderChapter` hides the subtitle when the title already contains it, and puts a line break before that part of the title (chapter 2).
 - `InNumbers` props: `headline`, `headlinePrefix`, `headlineUnit`, `headlineDecimals`, `headlineLabel` (screen-reader text), `headlineText`, plus one visual: `bars`, `pair` (two `CircleFlag` country codes) or `share`. `facts` take an `icon` key from the `ICONS` map in `InNumbers.jsx`.
 - Footer blocks render only when their content exists in `meta.json` → `footer` (video, language links, launch event, media links). Empty `url` values hide the item.
@@ -91,7 +92,7 @@ Check these packages (and sibling projects) before creating a new component.
 
 ## Git, build and deployment
 
-Remotes: `origin` (GitHub, `unctad-infovis/2026-edar_report`) and `unctad` (Azure DevOps; **the Azure repo does not exist yet** – create it, then `git push unctad main`). Work directly on `main` unless told otherwise.
+Remotes: `origin` (GitHub, `unctad-infovis/2026-edar_report`) and `unctad` (Azure DevOps; **the Azure repo does not exist yet**, confirmed 16 Dec 2026 – create it, then `git push unctad main`). Work directly on `main` unless told otherwise.
 
 Standard release flow:
 

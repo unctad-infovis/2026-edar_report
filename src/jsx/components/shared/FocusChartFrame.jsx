@@ -5,7 +5,7 @@ import './FocusChartFrame.css';
 const ARROW_PATH =
   'M11.4,289c-2.6,0-5.2-0.4-9.6-0.7c51.3-48.9,101.1-96.5,151.6-144.7C103.8,96.4,54.7,49.5,5.5,2.6C5.7,2.1,6,1.5,6.2,1C7.8,1,9.4,1,11,1C51,1,91,1.1,131,0.9c5.8,0,9.9,1.7,14,5.7c27.5,26.4,55.2,52.7,82.8,79c20.1,19.2,40.2,38.5,60.3,57.7c-0.7,1.1-1,1.9-1.6,2.4c-48.5,46.3-97.1,92.6-145.6,139c-3.5,3.4-7.2,4.5-11.9,4.5C89.8,289,50.6,289.1,11.4,289';
 
-// Measures the figure so the SVG can be drawn at 1:1 scale.
+// Measures the figure's content box (padding excluded) so the SVG can be drawn at 1:1 scale.
 export const useFigureWidth = () => {
   const figureRef = useRef(null);
   const [width, setWidth] = useState(0);
@@ -14,19 +14,41 @@ export const useFigureWidth = () => {
     observer.observe(figureRef.current);
     return () => observer.disconnect();
   }, []);
-  return [figureRef, Math.max(240, width - 32)];
+  return [figureRef, Math.max(240, width)];
 };
+
+// Arrow title. Shown inside the sticky chart on large screens and above the story on small ones (see CSS).
+export const FocusHeader = ({ className, title }) => (
+  <div className={`focus_header ${className}`}>
+    <svg viewBox="0 0 288.8 289.6" aria-hidden="true">
+      <path d={ARROW_PATH} />
+    </svg>
+    <h3 aria-label={`${title.start} ${title.accent} ${title.end}`.trim()}>
+      {title.start} <span className="focus_chart_accent">{title.accent}</span> {title.end}
+    </h3>
+  </div>
+);
+
+// Source and notes. Shown inside the sticky chart on large screens and after the story on small ones (see CSS).
+export const FocusMeta = ({ className, notes = [], source }) => (
+  <div className={`focus_meta ${className}`}>
+    <div>
+      <em>Source:</em> {source}
+    </div>
+    {notes.length > 0 && (
+      <div>
+        <em>Notes:</em>
+        {notes.map(note => (
+          <p key={note}>{note}</p>
+        ))}
+      </div>
+    )}
+  </div>
+);
 
 const FocusChartFrame = ({ className = '', description, figureRef, legend = [], notes = [], scope, source, state, title, children }) => (
   <figure className={`focus_chart ${className}`} data-chart-state={state} ref={figureRef}>
-    <div className="focus_chart_header">
-      <svg viewBox="0 0 288.8 289.6" aria-hidden="true">
-        <path d={ARROW_PATH} />
-      </svg>
-      <h3 aria-label={`${title.start} ${title.accent} ${title.end}`.trim()}>
-        {title.start} <span className="focus_chart_accent">{title.accent}</span> {title.end}
-      </h3>
-    </div>
+    <FocusHeader className="focus_chart_header" title={title} />
     {scope && <p className="focus_chart_scope">{scope}</p>}
     {description && <p className="focus_chart_description">{description}</p>}
     {legend.length > 0 && (
@@ -40,19 +62,7 @@ const FocusChartFrame = ({ className = '', description, figureRef, legend = [], 
       </ul>
     )}
     {children}
-    <div className="focus_chart_meta">
-      <div>
-        <em>Source:</em> {source}
-      </div>
-      {notes.length > 0 && (
-        <div>
-          <em>Notes:</em>
-          {notes.map(note => (
-            <p key={note}>{note}</p>
-          ))}
-        </div>
-      )}
-    </div>
+    <FocusMeta className="focus_chart_meta" notes={notes} source={source} />
   </figure>
 );
 

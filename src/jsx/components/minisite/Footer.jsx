@@ -70,7 +70,7 @@ function Footer({ content = {}, reportUrl = '' }) {
                 </div>
               )}
               {pressVideos.length > 0 && (
-                <section className="press_conference" aria-labelledby="press-conference-heading">
+                <section className="press_conference" id="anchor_press" aria-labelledby="press-conference-heading">
                   <h3 id="press-conference-heading">Watch the press conference</h3>
                   <div className="press_video_grid">
                     {pressVideos.map(video => (

@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+
+import { FocusHeader, FocusMeta } from './FocusChartFrame.jsx';
 
 import './FocusChartStory.css';
 
-const FocusChartStory = ({ label, stages, renderChart, className = '' }) => {
+// Below this width the text cards overlay the lower part of the sticky chart, so the trigger line sits lower.
+const NARROW_QUERY = '(max-width: 768px)';
+
+const FocusChartStory = ({ label, meta, printStep, stages, title, renderChart, className = '' }) => {
   const [activeStep, setActiveStep] = useState(0);
+  const [printing, setPrinting] = useState(false);
   const panelRefs = useRef([]);
   const stepCount = stages.filter(stage => !stage.closing).length;
 
@@ -12,7 +19,7 @@ const FocusChartStory = ({ label, stages, renderChart, className = '' }) => {
     let resizeTimer;
     const updateStep = () => {
       frame = null;
-      const trigger = window.innerHeight * 0.55;
+      const trigger = window.innerHeight * (window.matchMedia(NARROW_QUERY).matches ? 0.8 : 0.55);
       let next = 0;
       let nearestDistance = Infinity;
       for (const [index, panel] of panelRefs.current.entries()) {
@@ -53,14 +60,28 @@ const FocusChartStory = ({ label, stages, renderChart, className = '' }) => {
     };
   }, []);
 
+  // A printed page cannot scroll, so print the chart in one chosen state (the last step unless `printStep` says otherwise).
+  useEffect(() => {
+    const before = () => flushSync(() => setPrinting(true));
+    const after = () => setPrinting(false);
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, []);
+  const shownStep = printing ? (printStep ?? stages.length - 1) : activeStep;
+
   return (
-    <section className={`focus_story ${className}`} aria-label={label} data-active-step={stages[activeStep].key}>
+    <section className={`focus_story ${className}`} aria-label={label} data-active-step={stages[shownStep].key}>
+      <FocusHeader className="focus_story_header" title={title} />
       <div className="focus_story_layout">
-        <div className="focus_story_visual">{renderChart(activeStep)}</div>
+        <div className="focus_story_visual">{renderChart(shownStep)}</div>
         <div className="focus_story_panels">
           {stages.map((stage, index) => (
             <div
-              className="focus_story_panel"
+              className={`focus_story_panel${index === activeStep ? ' active' : ''}`}
               key={stage.key}
               data-step={stage.key}
               ref={node => {
@@ -76,6 +97,7 @@ const FocusChartStory = ({ label, stages, renderChart, className = '' }) => {
           ))}
         </div>
       </div>
+      {meta && <FocusMeta className="focus_story_meta" notes={meta.notes} source={meta.source} />}
     </section>
   );
 };

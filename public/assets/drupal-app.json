@@ -11,6 +11,6 @@
     "font/fonts.css",
     "../css/2026-edar_report.min.css"
   ],
-  "thumbnail": "",
-  "version": "4"
+  "thumbnail": "img/thumbnail.svg",
+  "version": "5"
 }

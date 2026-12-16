@@ -40,7 +40,9 @@ body:has(#app-root-2026-edar_report) {
           .focus_story_text {
             background: var(--un-color-blue);
             color: #fff;
+            opacity: 0.35;
             padding: clamp(16px, 2vw, 28px);
+            transition: opacity 300ms;
             h3.focus_story_headline {
               color: inherit;
               font-size: var(--un-font-size-xl);
@@ -63,35 +65,81 @@ body:has(#app-root-2026-edar_report) {
               }
             }
           }
+          &.active .focus_story_text {
+            opacity: 1;
+          }
         }
       }
       @media (max-width: 768px) {
         flex-direction: column;
         .focus_story_visual {
+          align-items: flex-start;
+          padding: 8px 0 0;
           width: 100%;
         }
+        /* The chart keeps the top of the screen; cards activate in the lower part and only overlap its bottom edge. */
         .focus_story_panels {
-          margin-top: -35svh;
+          margin-top: -30svh;
+          padding-bottom: 6svh;
           pointer-events: none;
           position: relative;
           width: 100%;
           z-index: 2;
           .focus_story_panel {
             align-items: flex-start;
-            min-height: 150svh;
-            padding: 0 20px 95svh;
+            min-height: 100svh;
+            padding: 0 12px;
+            &:last-child {
+              min-height: 0;
+            }
             .focus_story_text {
               margin: 0 auto;
               max-width: 480px;
+              padding: 14px 16px;
               pointer-events: auto;
               h3.focus_story_headline {
-                font-size: var(--un-font-size-normal);
+                font-size: var(--un-font-size-xs);
+                margin-bottom: 8px;
               }
               p {
-                font-size: var(--un-font-size-xs);
+                font-size: var(--un-font-size-xxs);
+                &.focus_story_step {
+                  font-size: var(--un-font-size-xxxs);
+                  margin-bottom: 6px;
+                }
               }
             }
           }
+        }
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  #app-root-2026-edar_report .app .focus_story .focus_story_layout .focus_story_panels .focus_story_panel .focus_story_text {
+    transition: none;
+  }
+}
+@media print {
+  #app-root-2026-edar_report .app .focus_story .focus_story_layout {
+    display: block;
+    .focus_story_visual {
+      height: auto;
+      padding: 0;
+      position: static;
+      width: 100%;
+    }
+    .focus_story_panels {
+      margin: 12px 0 0;
+      padding: 0;
+      width: 100%;
+      .focus_story_panel {
+        break-inside: avoid;
+        display: block;
+        min-height: 0;
+        padding: 0 0 8px;
+        .focus_story_text {
+          opacity: 1;
         }
       }
     }

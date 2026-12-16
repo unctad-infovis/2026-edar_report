@@ -28,6 +28,14 @@ const STRIPS = {
   7: ['2 × $20 fee|= 4% of $1\u00A0000', 'Other charges:|2 × 5% = 10%', 'Total fees:|14% of the loan'],
   8: ['14% of the loan|in 6 months', 'Per year:|28 points', 'Plus 15%|interest: 43%']
 };
+const STRIPS_NARROW = {
+  7: ['2 × $20 fee|= 4% of loan', 'Other charges:|2 × 5% = 10%', 'Total fees:|14% of loan'],
+  8: ['14% of loan|in 6 months', 'Per year:|28 points', 'Plus 15%|interest: 43%']
+};
+// Animation timings in ms. Content that leaves fades quickly; what replaces it waits for that, then enters.
+const EXIT = 250;
+const STAGGER = 150;
+const GROW = 600;
 const FLOW_SHOWN = [1, 2, 5];
 // `state` is the animation state shown for each scroll step.
 const STAGES = [
@@ -100,7 +108,7 @@ const LoansChart = ({ step }) => {
   const fs = narrow ? 12 : 14;
   const margin = { left: 4, right: narrow ? 52 : 64 };
   const stripHeight = 54;
-  const rowHeight = 80;
+  const rowHeight = narrow ? 78 : 84;
   const top = stripHeight + 10;
   const flowBoxHeight = 40;
   const flowGap = 24;
@@ -111,7 +119,9 @@ const LoansChart = ({ step }) => {
   const showInterest = state >= 3;
   const showFees = state >= 5;
   const dimTop = state === 7 || state === 8;
-  const stripWidth = (w - 2 * 16 - 8) / 3;
+  const stripInset = narrow ? 0 : 16;
+  const stripWidth = (w - 2 * stripInset - 8) / 3;
+  const strips = narrow ? STRIPS_NARROW : STRIPS;
 
   return (
     <FocusChartFrame className="loans_chart" figureRef={figureRef} legend={showInterest ? LEGEND : []} notes={NOTES} scope={SCOPE} source={SOURCE} state={state} title={TITLE}>
@@ -123,7 +133,7 @@ const LoansChart = ({ step }) => {
         viewBox={`0 0 ${w} ${height}`}
         width={w}
       >
-        <g className={`loans_fade${showInterest ? ' visible' : ''}`}>
+        <g className={`loans_fade${showInterest ? ' visible' : ''}`} style={{ '--enter-delay': `${EXIT}ms` }}>
           {[0, 10, 20, 30, 40].map(tick => (
             <g key={tick}>
               <line className="loans_grid" x1={x(tick)} x2={x(tick)} y1={top} y2={top + LOANS.length * rowHeight - 10} />
@@ -137,14 +147,14 @@ const LoansChart = ({ step }) => {
           </text>
         </g>
 
-        {Object.entries(STRIPS).map(([key, items]) => (
-          <g className={`loans_fade${state === Number(key) ? ' visible' : ''}`} key={key}>
+        {Object.entries(strips).map(([key, items]) => (
+          <g className={`loans_fade${state === Number(key) ? ' visible' : ''}`} key={key} style={{ '--enter-delay': `${EXIT}ms` }}>
             {items.map((text, index) => {
-              const bx = 16 + index * (stripWidth + 4);
+              const bx = stripInset + index * (stripWidth + 4);
               return (
                 <g key={text}>
                   <rect className="loans_box" height={44} rx={4} width={stripWidth - 4} x={bx} y={2} />
-                  <Lines cx={bx + (stripWidth - 4) / 2} cy={24} fs={fs - (narrow ? 2 : 0)} text={text} />
+                  <Lines cx={bx + (stripWidth - 4) / 2} cy={24} fs={fs} text={text} />
                 </g>
               );
             })}
@@ -154,8 +164,9 @@ const LoansChart = ({ step }) => {
         {flow.map((text, index) => {
           const y = 4 + index * (flowBoxHeight + flowGap);
           const shown = state <= 2 && index < FLOW_SHOWN[state];
+          const firstNew = state >= 1 ? FLOW_SHOWN[state - 1] : 0;
           return (
-            <g className={`loans_fade${shown ? ' visible' : ''}`} key={text} style={{ transitionDelay: shown ? `${index * 150}ms` : '0ms' }}>
+            <g className={`loans_fade${shown ? ' visible' : ''}`} key={text} style={{ '--enter-delay': `${Math.max(0, index - firstNew) * STAGGER}ms` }}>
               <rect className={`loans_box${index === 1 ? ' highlight' : ''}`} height={flowBoxHeight} rx={4} width={flowWidth} x={(w - flowWidth) / 2} y={y} />
               <Lines className={`bold${index === 1 ? ' white' : ''}`} cx={w / 2} cy={y + flowBoxHeight / 2} fs={fs} text={text} />
               {index > 0 && (
@@ -169,31 +180,39 @@ const LoansChart = ({ step }) => {
 
         {LOANS.map((loan, index) => {
           const y0 = top + index * rowHeight;
-          const barY = y0 + 40;
+          const barY = y0 + (narrow ? 42 : 44);
           const barHeight = 26;
           const dim = dimTop && index < 2;
-          const end = showFees ? loan.interest + loan.fee : loan.interest;
+          // Bars grow one after another, after the previous content has left.
+          const rowDelay = EXIT + index * STAGGER;
+          const feesDelay = index * STAGGER;
+          const totalDelay = feesDelay + GROW;
           return (
-            <g className={`loans_row${showInterest ? ' visible' : ''}${dim ? ' dim' : ''}`} key={loan.name}>
-              <text className="bold" x={margin.left} y={y0 + 14}>
-                {loan.name}
-              </text>
-              <text className="grey" x={margin.left + (narrow ? 58 : 68)} y={y0 + 14}>
-                {loan.sub}
-              </text>
-              <text className={`grey loans_fee_case${state >= 6 ? ' visible' : ''}`} x={margin.left} y={y0 + 28}>
-                Fees: {loan.fees} per transaction
-              </text>
-              <rect className={`loans_interest${showInterest ? ' visible' : ''}`} height={barHeight} width={x(loan.interest) - x(0)} x={x(0)} y={barY} />
-              <rect className={`loans_fees${showFees ? ' visible' : ''}`} height={barHeight} width={x(loan.interest + loan.fee) - x(loan.interest)} x={x(loan.interest)} y={barY} />
-              <text className="bold blue loans_value" style={{ transform: `translate(${x(end) + 8}px, ${barY + barHeight / 2 + 5}px)` }} x={0} y={0}>
-                {showFees ? loan.total : `${loan.interest}%`}
-              </text>
-              {index === 2 && (
-                <text className={`bold white loans_inner${showFees ? ' visible' : ''}`} x={x(loan.interest) + 8} y={barY + barHeight / 2 + 4}>
-                  {narrow ? '+28 points' : '+28 percentage points'}
+            <g className={`loans_row${showInterest ? ' visible' : ''}`} key={loan.name} style={{ '--enter-delay': `${rowDelay}ms` }}>
+              <g className={`loans_dim${dim ? ' dimmed' : ''}`}>
+                <text className="bold" x={margin.left} y={y0 + 14}>
+                  {loan.name}
                 </text>
-              )}
+                <text className="grey" x={margin.left + (narrow ? 58 : 68)} y={y0 + 14}>
+                  {loan.sub}
+                </text>
+                <text className={`grey loans_fee_case${state >= 6 ? ' visible' : ''}`} style={{ '--enter-delay': `${index * STAGGER}ms` }} x={margin.left} y={y0 + 32}>
+                  Fees: {loan.fees} per transaction
+                </text>
+                <rect className={`loans_interest${showInterest ? ' visible' : ''}`} height={barHeight} style={{ '--enter-delay': `${rowDelay + 150}ms` }} width={x(loan.interest) - x(0)} x={x(0)} y={barY} />
+                <rect className={`loans_fees${showFees ? ' visible' : ''}`} height={barHeight} style={{ '--enter-delay': `${feesDelay}ms` }} width={x(loan.interest + loan.fee) - x(loan.interest)} x={x(loan.interest)} y={barY} />
+                <text className={`bold blue loans_value${showFees ? '' : ' visible'}`} style={{ '--enter-delay': `${rowDelay + GROW}ms` }} x={x(loan.interest) + 8} y={barY + barHeight / 2 + 5}>
+                  {loan.interest}%
+                </text>
+                <text className={`bold blue loans_value${showFees ? ' visible' : ''}`} style={{ '--enter-delay': `${totalDelay}ms` }} x={x(loan.interest + loan.fee) + 8} y={barY + barHeight / 2 + 5}>
+                  {loan.total}
+                </text>
+                {index === 2 && (
+                  <text className={`bold dark loans_inner${showFees ? ' visible' : ''}`} style={{ '--enter-delay': `${totalDelay}ms` }} x={x(loan.interest) + 8} y={barY + barHeight / 2 + 4}>
+                    {narrow ? '+28 points' : '+28 percentage points'}
+                  </text>
+                )}
+              </g>
             </g>
           );
         })}
@@ -202,6 +221,6 @@ const LoansChart = ({ step }) => {
   );
 };
 
-const ChartFocusLoans = () => <FocusChartStory className="loans_focus_story" label={TITLE_TEXT} renderChart={step => <LoansChart step={step} />} stages={STAGES} />;
+const ChartFocusLoans = () => <FocusChartStory className="loans_focus_story" label={TITLE_TEXT} printStep={5} title={TITLE} meta={{ notes: NOTES, source: SOURCE }} renderChart={step => <LoansChart step={step} />} stages={STAGES} />;
 
 export default ChartFocusLoans;

@@ -17,7 +17,7 @@ with optional PDF download, a takeaway box, the narrative with Datawrapper
 charts, and calls to action. A footer links to the full report, video and press
 material.
 
-Developer handover notes and working rules are in [`CLAUDE.md`](CLAUDE.md).
+Developer handover notes and working rules are in [`CLAUDE.md`](CLAUDE.md). What is still missing before the report can be published is listed in [`HANDOVER.md`](HANDOVER.md).
 
 ## Embedding
 

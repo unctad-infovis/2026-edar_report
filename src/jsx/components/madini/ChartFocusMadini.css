@@ -9,11 +9,24 @@
       }
     }
     .madini_plot {
+      /* Content leaves quickly (250 ms) and enters after --enter-delay (400 ms), as in the other report minisites. */
       .madini_fade {
         opacity: 0;
-        transition: opacity 450ms;
+        transition: opacity 250ms;
         &.visible {
           opacity: 1;
+          transition: opacity 400ms var(--enter-delay, 0ms);
+        }
+      }
+      /* Lines draw from their start point, like the line charts in the other report minisites. */
+      .madini_draw {
+        fill: none;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 250ms;
+        &.visible {
+          stroke-dashoffset: 0;
+          transition: stroke-dashoffset 500ms;
         }
       }
       .madini_link {
@@ -54,18 +67,22 @@
       .madini_trace {
         stroke: var(--un-color-blue-darkest);
         stroke-width: 2px;
+        &.visible {
+          transition-duration: 900ms;
+        }
       }
       .madini_trace_head {
         fill: var(--un-color-blue-darkest);
       }
-      .madini_batch {
-        transition: transform 800ms;
+      .madini_batch,
+      .madini_cert_shift {
+        transition: transform 700ms 200ms;
       }
       .madini_batch_box {
         fill: var(--un-color-yellow);
       }
       .madini_cert {
-        fill: var(--un-color-blue);
+        fill: var(--un-color-blue-dark);
       }
       .madini_limit {
         fill: var(--un-color-red-lightest);
@@ -76,10 +93,15 @@
     }
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), print {
   #app-root-2026-edar_report .app .madini_focus_story .madini_plot {
     .madini_fade,
-    .madini_batch {
+    .madini_fade.visible,
+    .madini_draw,
+    .madini_draw.visible,
+    .madini_trace.visible,
+    .madini_batch,
+    .madini_cert_shift {
       transition: none;
     }
   }
