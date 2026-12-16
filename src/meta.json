@@ -1,36 +1,36 @@
 {
   "chapters": [
     {
-      "card_image_url": "",
-      "image_url": "",
+      "card_image_url": "assets/img/2026-edar_report_chapter1_square.webp?v=1",
+      "image_url": "assets/img/2026-edar_report_chapter1_banner.webp?v=1",
       "pdf_url": "",
       "subtitle": "",
       "title": "Chapter 1 title placeholder"
     },
     {
-      "card_image_url": "",
-      "image_url": "",
+      "card_image_url": "assets/img/2026-edar_report_chapter2_square.webp?v=1",
+      "image_url": "assets/img/2026-edar_report_chapter2_banner.webp?v=1",
       "pdf_url": "",
       "subtitle": "",
       "title": "Chapter 2 title placeholder"
     },
     {
-      "card_image_url": "",
-      "image_url": "",
+      "card_image_url": "assets/img/2026-edar_report_chapter3_square.webp?v=1",
+      "image_url": "assets/img/2026-edar_report_chapter3_banner.webp?v=1",
       "pdf_url": "",
       "subtitle": "",
       "title": "Chapter 3 title placeholder"
     },
     {
-      "card_image_url": "",
-      "image_url": "",
+      "card_image_url": "assets/img/2026-edar_report_chapter4_square.webp?v=1",
+      "image_url": "assets/img/2026-edar_report_chapter4_banner.webp?v=1",
       "pdf_url": "",
       "subtitle": "",
       "title": "Chapter 4 title placeholder"
     },
     {
-      "card_image_url": "",
-      "image_url": "",
+      "card_image_url": "assets/img/2026-edar_report_chapter5_square.webp?v=1",
+      "image_url": "assets/img/2026-edar_report_chapter5_banner.webp?v=1",
       "pdf_url": "",
       "subtitle": "",
       "title": "Chapter 5 title placeholder"
@@ -45,11 +45,11 @@
     "video_title": "",
     "video_url": ""
   },
-  "full_report_cover_url": "",
+  "full_report_cover_url": "assets/img/2026-edar_report_full_cover.jpg?v=1",
   "full_report_languages": [],
   "full_report_url": "",
-  "image_url": "",
-  "overview_image_url": "",
+  "image_url": "assets/img/2026-edar_report_main.webp?v=1",
+  "overview_image_url": "assets/img/2026-edar_report_overview_square.webp?v=1",
   "overview_url": "",
   "show_site_header": true,
   "subtitle": "",
