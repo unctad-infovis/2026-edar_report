@@ -1,0 +1,81 @@
+#app-root-2026-edar_report .app {
+  .loans_focus_story {
+    .loans_plot {
+      .loans_fade {
+        opacity: 0;
+        transition: opacity 400ms;
+        &.visible {
+          opacity: 1;
+        }
+      }
+      .loans_grid {
+        stroke: var(--un-color-grey);
+        stroke-dasharray: 1 3;
+      }
+      .loans_box {
+        fill: #fff;
+        stroke: var(--un-color-blue-darkest);
+        stroke-width: 1.5px;
+        &.highlight {
+          fill: var(--un-color-blue-darkest);
+        }
+      }
+      .loans_row {
+        opacity: 0;
+        transition: opacity 400ms;
+        &.visible {
+          opacity: 1;
+        }
+        &.visible.dim {
+          opacity: 0.25;
+        }
+        .loans_fee_case,
+        .loans_inner {
+          opacity: 0;
+          transition: opacity 400ms;
+          &.visible {
+            opacity: 1;
+          }
+        }
+        .loans_inner.visible {
+          transition-delay: 1300ms;
+        }
+        .loans_interest,
+        .loans_fees {
+          transform: scaleX(0);
+          transform-box: fill-box;
+          transform-origin: left;
+          transition: transform 650ms;
+          &.visible {
+            transform: scaleX(1);
+          }
+        }
+        .loans_interest {
+          fill: var(--un-color-blue);
+        }
+        .loans_fees {
+          fill: var(--un-color-yellow);
+          &.visible {
+            transition-delay: 650ms;
+          }
+        }
+        .loans_value {
+          transition: transform 650ms;
+        }
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app-root-2026-edar_report .app .loans_focus_story .loans_plot {
+    .loans_fade,
+    .loans_row,
+    .loans_row .loans_fee_case,
+    .loans_row .loans_inner,
+    .loans_row .loans_interest,
+    .loans_row .loans_fees,
+    .loans_row .loans_value {
+      transition: none;
+    }
+  }
+}

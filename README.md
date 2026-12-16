@@ -78,6 +78,7 @@ All source code goes to folder `src`.
 - `src/Article.mdx` – the full narrative (copy + component placement).
 - `src/jsx/App.jsx` – component registry passed to the MDX and theme colours.
 - `src/jsx/App.css` – project-specific layout and narrative styles.
+- `src/jsx/components/{loans,madini,shared}/` – the two scrollytelling focus charts and their shared story/frame components.
 - `src/jsx/components/minisite/` – local hero (`Header`), `HeaderChapter`, `Footer`,
   `InNumbers`, `IntroVideo` and `ReportCard` components.
 - `scripts/postbuild.js` – makes built asset paths relative; bumps the `version`

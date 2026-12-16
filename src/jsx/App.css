@@ -96,6 +96,16 @@
       max-width: var(--un-column-width);
       padding: 0;
     }
+    > .focus_story {
+      margin-left: -16px;
+      margin-right: -16px;
+      max-width: none;
+      width: calc(100% + 32px);
+    }
+    > .focus_story > .focus_story_layout {
+      margin: 0 auto;
+      max-width: 1250px;
+    }
     .highlight_container {
       --highlight-padding: clamp(24px, 3vw, 40px);
       background: var(--un-color-blue);
