@@ -24,7 +24,7 @@
  *********************************************/}
 
 <div className="container_chapter">
-  #### Intro headline placeholder.
+  #### The future of natural resources trade in Africa: Blockchain, tokenized assets and development
 
   {props.meta.footer.video_url && (
     <div className="intro_media">
@@ -33,7 +33,18 @@
     </div>
   )}
 
-  Intro text placeholder.
+  Africa’s trade reached $1.5 trillion in 2024, including $220 billion between African countries. Yet payments between African countries often pass through banks outside the continent, generating an estimated $5 billion a year in intermediary fees. Small and medium-sized businesses face an annual financing gap of about $140 billion.
+
+  The Economic Development in Africa Report 2026 examines whether blockchain – a shared digital transaction record – could help African businesses access finance and pay suppliers across borders. It also explores whether digital records could attract more investment in natural resources and help producers demonstrate responsible sourcing.
+
+  But such digital tools bring risks. African businesses could lose money when digital assets fall in value. Widespread use of digital money linked to foreign currencies could also reduce countries’ control over their own currencies. The report proposes policies to make digital finance safer and more useful for African businesses.
+
+  <Quote
+    name="Pedro Manuel Moreno"
+    text="The value of blockchain-based financial tools must be judged by the practical and net benefits they could potentially deliver to African economies and communities."
+    title="Acting Secretary-General, UN Trade and Development (UNCTAD)"
+    variant="bar"
+  />
 </div>
 
 <ProgressBar selector=".container_chapters" />
@@ -41,7 +52,7 @@
 
 <div className="container_chapters">
 
-    {/*********************************************
+  {/*********************************************
    *************** CHAPTER 1 *******************
    *********************************************/}
 
@@ -49,8 +60,8 @@
     header="Chapter 1"
     image_url={props.meta.chapters[0].image_url}
     texts={[
-      'Chapter 1 question placeholder 1',
-      'Chapter 1 question placeholder 2'
+      'How does dependence on foreign currencies and banks affect African trade?',
+      'Could digital finance help?'
     ]}
   />
 
@@ -65,10 +76,48 @@
     <div className="highlight_container">
       ### The takeaway
 
-      Takeaway placeholder.
+      Dependence on foreign currencies and banks abroad adds costs to African trade and exposes businesses to currency swings. More local currency financing and better regional payments could reduce those pressures.
     </div>
 
-    Chapter 1 content placeholder.
+    <InNumbers
+      facts={[
+        { icon: 'banknote', text: 'paid every year in intermediary fees to route African transactions through correspondent banks', value: '$5 billion' },
+        { icon: 'trend_down', text: 'net leakage of foreign currency from Africa in 2024, through imports, profit repatriation, debt service and illicit flows', value: '$400 billion' },
+        { donut: [80], text: 'of Africa’s trade is financed by short-term credit, which makes it vulnerable to market disruptions', value: 'Over 80%' }
+      ]}
+      heading="Africa’s paradoxical dependency"
+      headline={95}
+      headlineLabel="95 per cent"
+      headlineText="of intra-African trade volume is settled in United States dollars, mostly cleared outside the continent"
+      headlineUnit="%"
+      ring={{
+        caption: 'Currency of settlement of intra-African trade. Each segment = 1 per cent of trade volume.',
+        filled: 95,
+        labels: [
+          { text: 'United States dollars (95%)' },
+          { other: true, text: 'Other currencies (5%)' }
+        ],
+        total: 100
+      }}
+    />
+
+    Payments between African countries often use foreign currencies and banks abroad, adding fees and delays. Blockchain payments could involve fewer banks.
+
+    Currency swings make repayments harder. Dollar loans cost more to repay when local currencies weaken. Debt repayments can drain foreign currency reserves, weakening currencies further. This cycle can strain government finances, discourage investors and prompt money to flow out.
+
+    Without publicly governed regional payment systems, Africa could depend on separate private networks. This could expose countries to foreign price swings, weaken control over their currencies and public finances and leave them with only a small share of the benefits.
+
+    Smart contracts could automate financial tasks. These computer programs automatically carry out agreed actions on a blockchain when specified conditions are met. Faster, cheaper transfers could help small businesses and people receiving money from abroad. But heavy use can slow blockchain payments, and transfers between blockchains remain difficult.
+
+    Local financial markets remain essential. Over 80% of Africa’s trade is financed by short-term credit, which leaves it vulnerable to market disruptions. Local-currency borrowing could reduce exposure to currency swings. Better regional payments could support trade. Digital tools could complement these reforms, supported by reliable Internet access, compatible systems and effective supervision.
+
+    <div className="highlight_container calls_to_action">
+      ### Calls to action
+
+      - <strong>Expand local-currency financing.</strong> Policymakers should assess ways to develop domestic bond and lending markets to reduce borrowers’ exposure to currency swings.
+      - <strong>Improve regional payment connections.</strong> Governments should work with regional institutions to assess where digital tools could reduce cross-border costs and delays.
+      - <strong>Strengthen the foundations for digital finance.</strong> Governments and regulators should address gaps in Internet access, systems that cannot work together and financial risks through investment and supervision.
+    </div>
   </div>
 
   {/*********************************************
@@ -79,8 +128,8 @@
     header="Chapter 2"
     image_url={props.meta.chapters[1].image_url}
     texts={[
-      'Chapter 2 question placeholder 1',
-      'Chapter 2 question placeholder 2'
+      'How are African households and businesses already using crypto assets?',
+      'What opportunities and risks do they face?'
     ]}
   />
 
@@ -95,13 +144,61 @@
     <div className="highlight_container">
       ### The takeaway
 
-      Takeaway placeholder.
+      Crypto assets could give some African households and businesses faster payments and new ways to borrow. Fees, the need to pledge assets and limited Internet access can restrict these benefits, while price swings can cause losses.
     </div>
 
-    Chapter 2 content placeholder.
+    <InNumbers
+      facts={[
+        { donut: [43], text: 'of crypto transaction volume in Africa was in stablecoins', value: '43%' },
+        { donut: [38], text: 'of Africa’s population had access to the Internet in 2024', value: '38%' },
+        { icon: 'scale', text: 'African countries have legalized or regulated crypto assets', value: '12' }
+      ]}
+      heading="Crypto-asset markets in Africa"
+      headline={205}
+      headlinePrefix="$"
+      headlineText="received on-chain by African countries between July 2024 and June 2025, up by more than 50 per cent in a year"
+      headlineUnit="bn"
+      sections={[
+        {
+          grids: [
+            { label: '10–20%', pale: 10, solid: 10, text: 'Conventional channels, outbound' },
+            { label: '8–10%', pale: 2, solid: 8, text: 'Conventional channels, inbound' },
+            { half: true, highlight: true, label: '<1%', text: 'Crypto-asset channels (potential)' }
+          ],
+          note: 'Each block = 1 per cent of the amount sent; bright blocks are the cost (paler: upper end of the range).',
+          title: 'Cost of sending a remittance',
+          type: 'waffle'
+        }
+      ]}
+      source="UN Trade and Development (UNCTAD), based on Chainalysis (2024, 2025), FSB (2024a) and ITU (2025)."
+    />
+
+    Between July 2024 and June 2025, African countries received over $205 billion through blockchain networks, up more than 50% on the previous year. Crypto assets – digital tokens recorded on these networks – are used for cross-border transfers.
+
+    **Stablecoins aim to limit price swings.** Designed to track a reference value, often the dollar, they can lose that link. They could speed transfers where banking is costly or unavailable. Savings depend on fees for converting tokens into ordinary money.
+
+    Latest corporate borrowing rates exceed 10% in eight of the 11 selected African countries below. Blockchain lending offers another option, with fees on top of interest.
+
+    {/* FIGURE II.1 – Latest corporate borrowing rates top 10% in many countries. Corporate borrowing rates, 11 selected African countries, per cent, quarterly range between 2020 and 2025 and latest available quarter. Source: UN Trade and Development (UNCTAD), based on Oxford Economics. Note: Ranges show the minimum and maximum quarterly rates between 2020 and 2025; markers show the latest available quarter. Rates cover 11 selected African countries. Chart to be added. */}
+
+    One blockchain lender works with Kenyan organizations to finance entrepreneurs, community savings groups and women-led farming cooperatives.
+
+    **Access still has limits.** Borrowers typically pledge crypto assets worth more than their loan, excluding those without them. Only about 38% of Africa’s population had Internet access in 2024. Limited digital skills also exclude users.
+
+    The report illustrates how fees add to blockchain loan costs.
 
     {/* FOCUS CHART – blockchain loan costs (scrollytelling animation). */}
     <ChartFocusLoans />
+
+    Crypto use brings financial risks. Token prices can fall sharply. Foreign-currency stablecoins could weaken demand for local currencies and national control over money and public finances. The report stresses boundaries between crypto markets and traditional finance.
+
+    <div className="highlight_container calls_to_action">
+      ### Calls to action
+
+      - <strong>Bring service providers under supervision.</strong> Regulators should establish licensing, reporting and consumer-protection requirements for crypto-asset services.
+      - <strong>Protect users of stablecoins.</strong> Supervisors should set safeguards for the assets backing stablecoins, users’ ability to exchange tokens for money and the protection of customers’ assets. They should also monitor links with banks.
+      - <strong>Widen access to digital finance.</strong> Governments and development partners should address gaps in Internet access and financial knowledge that limit participation.
+    </div>
   </div>
 
   {/*********************************************
@@ -112,8 +209,8 @@
     header="Chapter 3"
     image_url={props.meta.chapters[2].image_url}
     texts={[
-      'Chapter 3 question placeholder 1',
-      'Chapter 3 question placeholder 2'
+      'Could digital tokens help attract investment in Africa\'s natural resources?',
+      'Could digital records help prove where minerals come from?'
     ]}
   />
 
@@ -128,13 +225,64 @@
     <div className="highlight_container">
       ### The takeaway
 
-      Takeaway placeholder.
+      Digital certificates could help African mineral producers demonstrate responsible sourcing to buyers. Tokenization could also broaden investment, but digital tokens alone cannot guarantee accurate records or that investors can sell when they want to.
     </div>
 
-    Chapter 3 content placeholder.
+    <InNumbers
+      facts={[
+        { donut: [22, 10], text: 'Africa’s share of the world’s landmass, against its share of global mineral exploration spending', value: '22% / 10%' },
+        { icon: 'people', people: 28, text: 'additional jobs generated by each job in the mining sector in Ghana', value: '28' }
+      ]}
+      heading="Africa’s underleveraged resource wealth"
+      headline={30}
+      headlineText="of the world’s critical minerals are held by Africa (2024 estimate)"
+      headlineUnit="%"
+      sections={[
+        {
+          items: [
+            { label: 'Chromium and platinum', value: 90 },
+            { label: 'Gold', value: 40 },
+            { highlight: true, label: 'Critical minerals', value: 30 },
+            { label: 'Oil reserves', value: 12 },
+            { label: 'Natural gas reserves', value: 8 }
+          ],
+          title: 'Africa’s share of world totals',
+          type: 'meters'
+        },
+        {
+          caption: 'One dot = one deposit; yellow = operating mine. 1 888 known significant mineral deposits, of which 586 are operating mines.',
+          columns: 59,
+          filled: 586,
+          rows: 32,
+          title: '1 888 known significant mineral deposits, of which 586 are operating mines',
+          type: 'dots'
+        }
+      ]}
+      source="UN Trade and Development (UNCTAD), based on IMF (2024), UNCTAD (2023a), World Bank (2025) and Cust and Zeufack (2023)."
+    />
+
+    Africa holds around 30% of the world’s critical minerals, according to 2024 estimates, but accounts for only about 10% of global mineral exploration spending. Developing these minerals requires long-term capital, yet finance remains constrained.
+
+    **Resource wealth has not ensured diversification.** Nine of the 19-country Africa Minerals Strategy Group’s ten leading merchandise exports in 2023 were fuels, metals or minerals.
+
+    {/* FIGURE III.4 – Fuels, metals and minerals dominate Africa's top exports. Ten leading merchandise exports of the 19-country Africa Minerals Strategy Group, billions of dollars, 2023. Source: UN Trade and Development (UNCTAD), based on UN Comtrade. Note: The chart covers the report's 19-country Africa Minerals Strategy Group, not all African countries. Nine of the ten displayed products are fuels, metals or minerals. The chart does not show the composition of all exports. Chart to be added. */}
+
+    Tokenization records assets or claims as digital tokens. Dividing investments into smaller units could let more investors participate. Shared records could improve transparency, but tokens don’t automatically establish legally recognized ownership or ensure investors can sell them. Tokenization changes intermediaries rather than removing them. New platform operators and governance structures bring costs and risks.
+
+    Madini, a platform for documenting mineral origins, serves a different purpose. Developed by the Africa Minerals Strategy Group with Verichain Technologies, it is designed to help African producers provide buyers with proof of responsible sourcing. Authorities certify mines and production; digital certificates document the minerals, and the shared record logs each ownership transfer.
 
     {/* FOCUS CHART – Madini mineral batch tracking (scrollytelling animation). */}
     <ChartFocusMadini />
+
+    Blockchain cannot independently verify minerals’ origin, quality or quantity. Certification and audits remain essential. Wider development benefits remain uncertain; many initiatives are pilots. Digital infrastructure, skills and legal rights shape what can be achieved.
+
+    <div className="highlight_container calls_to_action">
+      ### Calls to action
+
+      - <strong>Clarify the rights represented by tokens.</strong> Governments should explain how existing ownership and securities laws apply and how investors can enforce their rights.
+      - <strong>Verify minerals before relying on digital records.</strong> Authorities and market participants should strengthen certification, audits and checks on physical production.
+      - <strong>Build the capacity to use tokenization responsibly.</strong> Governments and development partners should support digital infrastructure, skills and cybersecurity alongside legal reforms.
+    </div>
   </div>
 
   {/*********************************************
@@ -145,8 +293,7 @@
     header="Chapter 4"
     image_url={props.meta.chapters[3].image_url}
     texts={[
-      'Chapter 4 question placeholder 1',
-      'Chapter 4 question placeholder 2'
+      'What would help digital trade records and payment systems work together across African borders?'
     ]}
   />
 
@@ -161,10 +308,57 @@
     <div className="highlight_container">
       ### The takeaway
 
-      Takeaway placeholder.
+      Digitizing trade documents is only a first step. Using them to obtain finance or make payments across borders depends on systems working together and countries recognizing the legal rights those documents represent.
     </div>
 
-    Chapter 4 content placeholder.
+    <InNumbers
+      facts={[
+        { icon: 'trend_down', text: 'potential reduction in average global trade costs with full digital trade facilitation', value: '11%' },
+        { donut: [25], text: 'of demand for supply chain finance in Africa is satisfied, in a market valued at over $60 billion', value: '7–25%' },
+        { donut: [98], text: 'of global stablecoin market capitalization is in dollar-pegged stablecoins', value: 'About 98%' },
+        { icon: 'swap', text: 'cross-border trade payment fees as a share of transaction value, up to 12 per cent with informal brokers', value: '4–7%' },
+        { icon: 'doc_check', text: 'African country had adopted the UNCITRAL Model Law on Electronic Transferable Records', value: 'Only 1' },
+        { icon: 'bank', text: 'pillars of governance interoperability proposed to support cross-border tokenized trade', value: '4' }
+      ]}
+      heading="Tokenized assets in intra-African trade"
+      headline={24}
+      headlineText="Across Africa, 24 countries and the 2 regional central banks are engaged in central bank digital currency initiatives, with one country having already launched a CBDC"
+      headlineUnit="+2"
+      sections={[
+        {
+          groups: [
+            { discs: ['launched'], label: 'Launched', sub: 'Nigeria', value: '1' },
+            { discs: ['pilot', 'pilot', 'pilot', 'pilot', 'pilot'], label: 'Piloting', sub: 'Countries', value: '5' },
+            { discs: ['research', 'research', 'research', 'research', 'research', 'research', 'research', 'research', 'research', 'research', 'research', 'research', 'research', 'research', 'research', 'research', 'ring', 'ring'], label: 'Researching', sub: 'Countries + regional central banks', value: '18 + 2' }
+          ],
+          note: 'One disc = one initiative; the two rings are the regional central banks.',
+          title: 'Central bank digital currency initiatives in Africa, by stage',
+          type: 'discs'
+        }
+      ]}
+    />
+
+    On one Morocco–Ethiopia fertilizer route, blockchain-enabled documentation cut processing times from over three weeks to under two hours.
+
+    Electronic warehouse receipts record rights to goods in certified warehouses. Producers can use them to secure loans against stored goods. More broadly, African businesses receive only between 7% and 25% of the supply chain financing they need.
+
+    Digital trade records and payments don’t automatically connect. Businesses often use separate systems for trade documents, loans and payments. The Pan-African Payment and Settlement System (PAPSS) supports local-currency payments but doesn’t currently handle blockchain-based assets or stablecoins.
+
+    Central bank digital currency – digital money issued by central banks – could offer another way to pay. Within Africa, only Nigeria has launched one nationally for public use (eNaira). Most identified initiatives remain in research. Countries could use it alongside existing payment systems, with shared rules on access, currency exchange and oversight.
+
+    {/* FIGURE IV.2 – Africa has one central bank digital currency for public use. Central bank digital currency status, African countries and regional central banks, entries by category, as at October 2026: Launched 1 (Nigeria); Pilot 5 (Eswatini, Ghana, Madagascar, Mauritius and South Africa); Research 20 (18 countries plus BEAC and BCEAO); None/no recent update 15. Source: UN Trade and Development (UNCTAD). Note: The launch is Nigeria's national retail eNaira. Pilots are operational programmes, including retail and wholesale experiments; initiatives still designing or preparing a pilot count as research. Research comprises 18 countries and two regional central banks: BEAC, serving six Central African states, and BCEAO, serving eight West African states. None/no recent update includes intentions announced more than two years ago without subsequent updates. Categories mix national and regional entries, so counts are not directly comparable as country totals. Chart to be added. */}
+
+    Common rules could help systems work across borders. By May 2026, only Mauritius in Africa had adopted the UNCITRAL Model Law on Electronic Transferable Records. Countries could gradually align legal recognition of digital records and associated rights, licensing, risk management and dispute resolution. Common data formats could help systems exchange information. Services should accommodate limited Internet access.
+
+    {/* FIGURE IV.1 – Four foundations for trusted cross-border digital trade. Governance interoperability framework, four pillars and their components: 1. Legal recognition; 2. Supervision and licensing; 3. Compliance and risk management; 4. Legal enforceability and dispute resolution. Source: UN Trade and Development (UNCTAD). Note: FATF stands for Financial Action Task Force. Under its Travel Rule, providers collect, verify and transmit specified sender and receiver details when transferring virtual assets. Table to be added. */}
+
+    <div className="highlight_container calls_to_action">
+      ### Calls to action
+
+      - <strong>Give electronic trade records legal recognition.</strong> Trade and legal authorities should establish clear legal status and common formats for electronic documents before expanding tokenization.
+      - <strong>Connect trade platforms with regulated payments.</strong> Regional institutions, banks and payment providers should use compatible data formats and link trade-document platforms to supervised payment systems.
+      - <strong>Coordinate rules across borders.</strong> National authorities and regional bodies should gradually align supervision and safeguards.
+    </div>
   </div>
 
   {/*********************************************
@@ -175,8 +369,7 @@
     header="Chapter 5"
     image_url={props.meta.chapters[4].image_url}
     texts={[
-      'Chapter 5 question placeholder 1',
-      'Chapter 5 question placeholder 2'
+      'What policies could make digital finance safer and more useful for African businesses?'
     ]}
   />
 
@@ -191,10 +384,62 @@
     <div className="highlight_container">
       ### The takeaway
 
-      Takeaway placeholder.
+      UNCTAD proposes coordinated policies for digital finance, adapted to each country. Supervised tests and evaluation could help governments assess benefits and risks before supporting wider use.
     </div>
 
-    Chapter 5 content placeholder.
+    <InNumbers
+      facts={[
+        { icon: 'coins', text: 'national currencies in Africa, resulting in 861 potential bilateral currency pairs', value: '42' },
+        { icon: 'banknote', text: 'estimated annual cost of this fragmentation, due to inefficiencies in cross-border trade', value: '$5 billion' },
+        { icon: 'link', text: 'African countries connected by the Pan-African Payment and Settlement System by November 2026', value: '37' }
+      ]}
+      heading="Policy options for blockchain-based finance"
+      headline={5}
+      headlineText="policy options to realize the potential of blockchain-based finance in Africa"
+      sections={[
+        {
+          items: [
+            'Safeguard currency sovereignty and financial stability',
+            'Harness the potential of crypto markets for resource mobilization and sustainable development',
+            'Regulate markets for the tokenization of real-world assets',
+            'Explore regional corridor sandboxes for tokenized settlement in Africa',
+            'Assess the feasibility of a continental layer for tokenized trade settlement: PAPSS+'
+          ],
+          type: 'steps'
+        },
+        {
+          items: [
+            { icon: 'bank', text: 'African governments' },
+            { icon: 'people', text: 'Africa’s private sector' },
+            { icon: 'globe', text: 'Development partners' }
+          ],
+          title: 'Proposed policy actions for',
+          type: 'audiences'
+        }
+      ]}
+    />
+
+    The report proposes rules for crypto-service providers, safeguards for assets backing stablecoins and supervised cross-border trade tests. These aim to lower costs, protect people, maintain financial stability and preserve countries’ control over their currencies.
+
+    **New technology doesn’t remove familiar responsibilities.** Tokenization changes how finance works, but protecting investors, ensuring transparency and managing financial risks remain essential.
+
+    **National rules and regional cooperation go together.** Governments could clarify digital-asset taxes and adapt financial and commercial laws. Countries could align standards, help regulators cooperate and recognize each other’s licensed providers.
+
+    **Supervised tests can inform decisions.** Regulatory sandboxes let firms test services under supervision. Cross-border trials could examine digital documents and payments, independently monitored and evaluated.
+
+    The report proposes PAPSS+ to connect digital trade assets with the Pan-African Payment and Settlement System (PAPSS), which supports local-currency payments and by November 2026 covered 37 African countries. Countries could assess whether laws, technology and institutions support PAPSS+ before wider use.
+
+    Private firms could give regulators cross-border transaction records and data on market effects. Development partners could support legal reform, training and evaluation. Building on existing payment systems and regional institutions, the aim is to help African producers attract investment and businesses finance trade while managing risks.
+
+    <div className="highlight_container calls_to_action">
+      ### Calls to action
+
+      1. <strong>Protect financial stability and countries’ control over their currencies.</strong> Regulators and central banks should license crypto-service providers, set safeguards for stablecoins and manage risks from banks’ links to crypto markets.
+      2. <strong>Clarify tax rules for crypto assets.</strong> Governments should explain how existing taxes apply to digital assets. Providers should supply reliable records to tax authorities.
+      3. <strong>Regulate markets for tokenized assets.</strong> Governments should clarify ownership rights and how financial laws apply. Providers should give regulators transaction records and evidence of how their services affect markets.
+      4. <strong>Test digital trade services across borders.</strong> Authorities, banks and firms should test digital trade documents and payments in supervised regional trials, checking costs, risks and benefits before wider use.
+      5. <strong>Assess whether PAPSS+ could work.</strong> Governments and central banks should assess whether laws, technology and institutions could support the proposed link between digital trade assets and PAPSS payments before wider use.
+    </div>
   </div>
 </div>
 
