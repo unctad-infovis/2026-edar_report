@@ -110,6 +110,7 @@
             li {
               font-size: var(--un-font-size-xs);
               line-height: 1.6;
+              /* biome-ignore lint/style/noDescendingSpecificity: intentional override order */
               a {
                 color: #fff;
                 text-decoration: underline;
@@ -130,6 +131,7 @@
 }
 
 #app-root-2026-edar_report .app .footer_container {
+  .anchor_videos,
   .press_conference {
     scroll-margin-top: calc(var(--drupal-displace-offset-top, 0px) + 24px);
   }

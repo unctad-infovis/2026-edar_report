@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Economic Development in Africa Report 2026",
+  "index": "../index.html",
+  "container": "<div id=\"app-root-2026-edar_report\" class=\"app-root-2026-edar_report\">Loading...</div>",
+  "script_type": "module",
+  "js": [
+    "../js/2026-edar_report.min.js"
+  ],
+  "css": [
+    "font/fonts.css",
+    "../css/2026-edar_report.min.css"
+  ],
+  "thumbnail": "",
+  "version": "3"
+}

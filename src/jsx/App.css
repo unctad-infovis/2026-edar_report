@@ -161,13 +161,14 @@
         letter-spacing: 0;
         text-transform: none;
       }
-      /* "The takeaway" label: red bar flush with the box edge, as in the report's "In numbers" pages */
+      /* Label bar (yellow, dark text for contrast) flush with the box edge, as in the report's "In numbers" pages */
       &:not(.calls_to_action) {
         background: var(--un-color-blue-text-dark);
       }
       &:not(.calls_to_action) h3 {
         align-items: center;
-        background: var(--main-color);
+        background: var(--un-color-yellow);
+        color: var(--un-color-blue-text-dark);
         display: flex;
         font-size: clamp(var(--un-font-size-xl), 2.4vw, var(--un-font-size-xxxl));
         font-weight: var(--un-font-weight-boldest);
@@ -263,9 +264,10 @@
         line-height: 1.1;
         max-width: var(--un-column-width);
         overflow-wrap: anywhere;
-        padding: 0;
+        padding: 0 clamp(48px, 12vw, 200px) 0 0;
         @media (max-width: 700px) {
           font-size: clamp(var(--un-font-size-xxl), 8vw, var(--un-font-size-xxxl));
+          padding-right: 48px;
         }
       }
     }

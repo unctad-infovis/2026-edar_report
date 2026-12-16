@@ -1,22 +1,17 @@
 #app-root-2026-edar_report .app {
   div.container_header_wrapper {
+    background-color: var(--un-color-blue-darkest);
     background-position: 50% 50%;
     background-repeat: no-repeat;
     background-size: cover;
     --un-column-width: 1350px;
-    margin: auto;
+    --chapter-cards-overlap: 200px;
+    margin: auto auto var(--chapter-cards-overlap);
     @media (max-width: 1399px) {
       --un-column-width: 1170px;
     }
     position: relative;
     z-index: 2;
-    &::before {
-      background: linear-gradient(90deg, rgb(0 0 0 / 70%) 0%, rgb(0 0 0 / 56%) 35%, rgb(0 0 0 / 28%) 62%, transparent 85%);
-      content: '';
-      inset: 0;
-      pointer-events: none;
-      position: absolute;
-    }
     .container_header {
       align-content: space-between;
       box-sizing: border-box;
@@ -25,7 +20,7 @@
       justify-content: space-between;
       margin: auto;
       max-width: var(--un-column-width);
-      min-height: 50vh;
+      min-height: min(72vh, calc(100vh - 47px));
       padding-inline: 0;
       width: 100%;
       @media (max-width: 1399px) {
@@ -99,6 +94,8 @@
           }
         }
         .container_button_download {
+          --main-color: var(--un-color-blue-text-dark);
+          --secondary-color: var(--un-color-blue-darkest);
           display: inline-block;
           p {
             display: inline-block;
@@ -108,14 +105,19 @@
         }
         .container_chapters_navigation {
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 170px));
+          grid-template-columns: repeat(6, minmax(0, 170px));
           gap: 10px;
-          max-width: var(--un-column-width);
+          margin-bottom: calc(var(--chapter-cards-overlap) * -1);
+          max-width: 1350px;
           overflow-x: auto;
           overscroll-behavior-inline: contain;
           padding: 0 0 8px;
+          position: relative;
+          z-index: 3;
           scroll-snap-type: x proximity;
           .chapter_card {
+            --main-color: var(--un-color-blue-text-dark);
+            --secondary-color: var(--un-color-blue-darkest);
             position: relative;
             &.overview_card {
               --main-color: #009edb;
@@ -132,8 +134,7 @@
               position: absolute;
               z-index: 1;
               &:focus-visible {
-                outline: 3px solid var(--un-color-yellow);
-                outline-offset: 3px;
+                outline: none;
               }
             }
             background: none;
@@ -148,8 +149,7 @@
             scroll-snap-align: start;
             text-align: left;
             &:focus-visible {
-              outline: 3px solid var(--un-color-yellow);
-              outline-offset: 3px;
+              outline: none;
             }
             .chapter_navigation {
               align-items: stretch;
@@ -249,7 +249,16 @@
   }
 }
 
+@media (max-width: 1150px) {
+  #app-root-2026-edar_report .app div.container_header_wrapper .container_header .header_bottom .container_chapters_navigation {
+    grid-template-columns: repeat(3, minmax(0, 170px));
+  }
+}
+
 @media (max-width: 768px) {
+  #app-root-2026-edar_report .app div.container_header_wrapper {
+    --chapter-cards-overlap: 0px;
+  }
   #app-root-2026-edar_report .app div.container_header_wrapper .container_header {
     padding: 0 10px;
   }
