@@ -150,7 +150,6 @@
         }
         .meter_track {
           background: rgb(255 255 255 / 20%);
-          clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
           height: 32px;
           .meter_fill {
             background: #fff;
