@@ -173,9 +173,10 @@
         background: none;
         color: var(--un-color-yellow);
         content: counter(cta) '.';
+        font-size: 26px;
         font-weight: var(--un-font-weight-boldest);
         height: auto;
-        line-height: 1.5;
+        line-height: 26px;
         width: auto;
       }
       &.calls_to_action h3 {
