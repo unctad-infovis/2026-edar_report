@@ -121,7 +121,6 @@ const LoansChart = ({ step }) => {
   const showFees = state >= 5;
   const dimTop = state === 7 || state === 8;
   const stripInset = narrow ? 0 : 16;
-  const stripWidth = (w - 2 * stripInset - 8) / 3;
   const strips = narrow ? STRIPS_NARROW : STRIPS;
 
   return (
@@ -151,11 +150,18 @@ const LoansChart = ({ step }) => {
         {Object.entries(strips).map(([key, items]) => (
           <g className={`loans_fade${state === Number(key) ? ' visible' : ''}`} key={key} style={{ '--enter-delay': `${EXIT}ms` }}>
             {items.map((text, index) => {
-              const bx = stripInset + index * (stripWidth + 4);
+              const gap = key === '7' ? (narrow ? 18 : 28) : 4;
+              const boxWidth = (w - 2 * stripInset - 2 * gap) / 3;
+              const bx = stripInset + index * (boxWidth + gap);
               return (
                 <g key={text}>
-                  <rect className="loans_box" height={44} rx={4} width={stripWidth - 4} x={bx} y={stripY} />
-                  <Lines cx={bx + (stripWidth - 4) / 2} cy={stripY + 22} fs={fs} text={text} />
+                  <rect className="loans_box" height={44} rx={4} width={boxWidth} x={bx} y={stripY} />
+                  <Lines cx={bx + boxWidth / 2} cy={stripY + 22} fs={fs} text={text} />
+                  {key === '7' && index > 0 && (
+                    <text className="bold" style={{ fontSize: 22 }} textAnchor="middle" x={bx - gap / 2} y={stripY + 30}>
+                      {index === 1 ? '+' : '='}
+                    </text>
+                  )}
                 </g>
               );
             })}
