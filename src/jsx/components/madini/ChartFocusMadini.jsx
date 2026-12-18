@@ -179,7 +179,7 @@ const MadiniChart = ({ step }) => {
 
         <g className={`madini_fade${vis(i === 9)}`} style={delay(EXIT)}>
           <rect className="madini_limit" height={54} rx={6} width={Math.min(w - 8, 300)} x={w / 2 - Math.min(w - 8, 300) / 2} y={physY + 62} />
-          <Lines className="bold dark" cx={w / 2} cy={physY + 89} fs={fs} text={narrow ? 'Not checked by the blockchain:|origin · quality · quantity' : 'Not checked by the blockchain:|real origin · quality · quantity'} />
+          <Lines className="bold dark" cx={w / 2} cy={physY + 89} fs={fs} text={narrow ? 'Origin, quality and quantity|are not checked by the blockchain' : 'Real origin, quality and quantity|are not checked by the blockchain'} />
         </g>
       </svg>
     </FocusChartFrame>
