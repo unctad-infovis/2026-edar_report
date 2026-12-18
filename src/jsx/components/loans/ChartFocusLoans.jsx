@@ -109,11 +109,13 @@ const LoansChart = ({ step }) => {
   const margin = { left: 4, right: narrow ? 52 : 64 };
   const stripHeight = 54;
   const rowHeight = narrow ? 78 : 84;
-  const top = stripHeight + 10;
+  const top = 30;
   const flowBoxHeight = 40;
   const flowGap = 24;
   const flowWidth = Math.min(w - 40, 340);
-  const height = Math.max(top + LOANS.length * rowHeight + 34, 4 + FLOW.length * (flowBoxHeight + flowGap));
+  const barsEnd = top + (LOANS.length - 1) * rowHeight + (narrow ? 42 : 44) + 26;
+  const stripY = barsEnd + 14;
+  const height = Math.max(stripY + stripHeight, 4 + FLOW.length * (flowBoxHeight + flowGap));
   const x = value => margin.left + (value / 45) * (w - margin.left - margin.right);
   const flow = narrow ? FLOW_NARROW : FLOW;
   const showInterest = state >= 3;
@@ -136,13 +138,13 @@ const LoansChart = ({ step }) => {
         <g className={`loans_fade${showInterest ? ' visible' : ''}`} style={{ '--enter-delay': `${EXIT}ms` }}>
           {[0, 10, 20, 30, 40].map(tick => (
             <g key={tick}>
-              <line className="loans_grid" x1={x(tick)} x2={x(tick)} y1={top} y2={top + LOANS.length * rowHeight - 10} />
-              <text className="grey" textAnchor={tick === 0 ? 'start' : 'middle'} x={x(tick)} y={top + LOANS.length * rowHeight + 8}>
+              <line className="loans_grid" x1={x(tick)} x2={x(tick)} y1={top} y2={barsEnd + 4} />
+              <text className="grey" textAnchor={tick === 0 ? 'start' : 'middle'} x={x(tick)} y={top - 12}>
                 {tick}%
               </text>
             </g>
           ))}
-          <text className="grey" x={w - margin.right + 4} y={top + LOANS.length * rowHeight + 8}>
+          <text className="grey" x={w - margin.right + 4} y={top - 12}>
             a year
           </text>
         </g>
@@ -153,8 +155,8 @@ const LoansChart = ({ step }) => {
               const bx = stripInset + index * (stripWidth + 4);
               return (
                 <g key={text}>
-                  <rect className="loans_box" height={44} rx={4} width={stripWidth - 4} x={bx} y={2} />
-                  <Lines cx={bx + (stripWidth - 4) / 2} cy={24} fs={fs} text={text} />
+                  <rect className="loans_box" height={44} rx={4} width={stripWidth - 4} x={bx} y={stripY} />
+                  <Lines cx={bx + (stripWidth - 4) / 2} cy={stripY + 22} fs={fs} text={text} />
                 </g>
               );
             })}
