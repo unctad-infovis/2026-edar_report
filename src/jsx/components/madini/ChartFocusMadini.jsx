@@ -110,10 +110,6 @@ const MadiniChart = ({ step }) => {
         viewBox={`0 0 ${w} ${height}`}
         width={w}
       >
-        <text className="bold grey" textAnchor="end" x={w - 4} y={14}>
-          REAL WORLD
-        </text>
-
         {[0, 1, 2].map(k => (
           <path className={`madini_draw madini_link${vis(i >= 5 + k)}`} d={`M${xs[k] + nodeR},${physY}H${xs[k + 1] - nodeR}`} key={k} pathLength={1} />
         ))}
