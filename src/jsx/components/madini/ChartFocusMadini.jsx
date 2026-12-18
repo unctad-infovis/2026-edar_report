@@ -11,11 +11,6 @@ const NOTES = [
   'Simplified illustration of the platform’s intended operation. It doesn’t show adoption, reduced illicit trade or higher miner incomes.',
   'Arrows show recorded transfers of ownership, not shipping routes. Madini’s incentive token isn’t shown. A blockchain preserves records but can’t tell whether they’re correct.'
 ];
-const LEGEND = [
-  { key: 'batch', label: 'Batch of minerals' },
-  { key: 'entry', label: 'Record on the blockchain' },
-  { key: 'authority', label: 'Recognized authority' }
-];
 const NAMES = ['Mine', 'Trader', 'Processor', 'Buyer'];
 const ENTRIES = ['Certificate|created', 'Transfer|to trader', 'Transfer|to processor', 'Transfer|to buyer'];
 const ENTRIES_NARROW = ['Certificate|created', 'Transfer to|trader', 'Transfer to|processor', 'Transfer to|buyer'];
@@ -106,7 +101,7 @@ const MadiniChart = ({ step }) => {
   const vis = on => (on ? ' visible' : '');
 
   return (
-    <FocusChartFrame className="madini_chart" figureRef={figureRef} legend={LEGEND} notes={NOTES} source={SOURCE} scope={SCOPE} state={i} title={TITLE}>
+    <FocusChartFrame className="madini_chart" figureRef={figureRef} notes={NOTES} source={SOURCE} scope={SCOPE} state={i} title={TITLE}>
       <svg
         aria-label="Madini platform, certification and ownership-transfer steps for one illustrative mineral batch from mine to buyer; process diagram with no numerical or time scale"
         className={`focus_chart_plot madini_plot${narrow ? '' : ' wide'}`}
