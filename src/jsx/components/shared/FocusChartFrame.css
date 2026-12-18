@@ -88,8 +88,8 @@
         &.blue {
           fill: var(--un-color-blue-darkest);
         }
-        &.red {
-          fill: var(--un-color-red-dark);
+        &.yellow {
+          fill: var(--un-color-yellow-darkest);
         }
         &.dark {
           fill: #000;

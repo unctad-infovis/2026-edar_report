@@ -85,8 +85,8 @@
         fill: var(--un-color-blue-dark);
       }
       .madini_limit {
-        fill: var(--un-color-red-lightest);
-        stroke: var(--un-color-red-dark);
+        fill: var(--un-color-yellow-lightest);
+        stroke: var(--un-color-yellow-dark);
         stroke-dasharray: 6 4;
         stroke-width: 2px;
       }
