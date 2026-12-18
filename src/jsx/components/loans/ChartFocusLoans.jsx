@@ -16,11 +16,10 @@ const LEGEND = [
   { key: 'interest', label: 'Interest' },
   { key: 'increase', label: 'Fees' }
 ];
-const NBSP = '\u00A0';
 const LOANS = [
-  { fees: '$1 + 0.08%', fee: 0.09, interest: 3, name: 'Loan 1', sub: `$10${NBSP}000, 2 years`, total: '3.09%' },
-  { fees: '$5 + 0.28%', fee: 0.76, interest: 6, name: 'Loan 2', sub: `$5${NBSP}000, 1 year`, total: '6.76%' },
-  { fees: '$20 + 5%', fee: 28, interest: 15, name: 'Loan 3', sub: `$1${NBSP}000, 6 months`, total: '43%' }
+  { fees: '$1 + 0.08%', fee: 0.09, interest: 3, name: 'Example 1:', sub: '$10,000 loan for 2 years', total: '3.09%' },
+  { fees: '$5 + 0.28%', fee: 0.76, interest: 6, name: 'Example 2:', sub: '$5,000 loan for 1 year', total: '6.76%' },
+  { fees: '$20 + 5%', fee: 28, interest: 15, name: 'Example 3:', sub: '$1,000 loan for 6 months', total: '43%' }
 ];
 const FLOW = ['A small business|needs finance', 'Blockchain loan:|another option', 'It borrows stablecoins|(steady-value digital tokens)', 'Lenders deposit stablecoins in a pool|on an online lending platform', 'The business repays|with interest'];
 const FLOW_NARROW = [...FLOW.slice(0, 3), 'Lenders deposit stablecoins in|a pool on an online platform', FLOW[4]];
@@ -194,9 +193,7 @@ const LoansChart = ({ step }) => {
               <g className={`loans_dim${dim ? ' dimmed' : ''}`}>
                 <text className="bold" x={margin.left} y={y0 + 14}>
                   {loan.name}
-                </text>
-                <text className="grey" x={margin.left + (narrow ? 58 : 68)} y={y0 + 14}>
-                  {loan.sub}
+                  <tspan dx={6}>{loan.sub}</tspan>
                 </text>
                 <text className={`grey loans_fee_case${state >= 6 ? ' visible' : ''}`} style={{ '--enter-delay': `${index * STAGGER}ms` }} x={margin.left} y={y0 + 32}>
                   Fees: {loan.fees} per transaction
