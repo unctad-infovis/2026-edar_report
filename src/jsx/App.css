@@ -133,7 +133,9 @@
         margin: 0;
         max-width: none;
       }
-      ul {
+      ul,
+      ol {
+        counter-reset: cta;
         list-style: none;
         margin: 0;
         max-width: none;
@@ -143,6 +145,7 @@
           line-height: 1.5;
           margin: 0;
           min-height: 0;
+          counter-increment: cta;
           padding: 16px 0 16px 42px;
           position: relative;
           &::before {
@@ -165,6 +168,15 @@
             border-top: 0;
           }
         }
+      }
+      ol li::before {
+        background: none;
+        color: var(--un-color-yellow);
+        content: counter(cta) '.';
+        font-weight: var(--un-font-weight-boldest);
+        height: auto;
+        line-height: 1.5;
+        width: auto;
       }
       &.calls_to_action h3 {
         font-size: var(--un-font-size-xxl);
