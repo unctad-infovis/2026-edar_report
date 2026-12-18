@@ -14,7 +14,6 @@
       width: calc(100% - 12px);
     }
     .focus_chart_scope {
-      border-left: 4px solid var(--un-color-blue);
       color: #000;
       font-size: 16px;
       font-weight: 500;
@@ -22,7 +21,6 @@
       margin: 15px 0 0;
       max-width: none;
       opacity: 1;
-      padding: 0 0 0 10px;
     }
     .focus_chart_description {
       font-size: var(--un-font-size-xs);
