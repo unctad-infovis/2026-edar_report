@@ -37,10 +37,7 @@ export const FocusMeta = ({ className, notes = [], source }) => (
     </div>
     {notes.length > 0 && (
       <div>
-        <em>Notes:</em>
-        {notes.map(note => (
-          <p key={note}>{note}</p>
-        ))}
+        <em>Notes:</em> {notes.join(' ')}
       </div>
     )}
   </div>
