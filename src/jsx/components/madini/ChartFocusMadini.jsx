@@ -142,6 +142,9 @@ const MadiniChart = ({ step }) => {
 
         <g className={`madini_fade${vis(i >= 4)}`} style={delay(200)}>
           <rect className="madini_lane" height={118} width={w} x={0} y={ledgerTop} />
+          <text className="bold blue" x={8} y={ledgerTop + 110}>
+            {narrow ? 'BLOCKCHAIN: SHARED RECORD' : 'BLOCKCHAIN: A SHARED DIGITAL RECORD'}
+          </text>
         </g>
         {entries.map((text, k) => (
           <g className={`madini_fade${vis(i >= 4 + k)}`} key={text} style={delay(ENTRY_DELAYS[k])}>
